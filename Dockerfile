@@ -20,11 +20,10 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 
 # Dépendances PHP d'abord, pour profiter du cache Docker
-COPY composer.json composer.lock ./
+COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # Code source, puis assets compilés à l'étape 1
-COPY . .
 COPY --from=frontend /app/public/build ./public/build
 
 # Cache des routes et des vues, sans dépendre des variables d'environnement
