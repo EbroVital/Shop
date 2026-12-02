@@ -1,7 +1,6 @@
-import './bootstrap';
 
-import Alpine from 'alpinejs';
 
-window.Alpine = Alpine;
+import axios from 'axios';
 
-Alpine.start();
+window.axios = axios;
+
