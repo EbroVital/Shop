@@ -261,7 +261,7 @@
                                 @endif
 
                                 <select name="categorie" class="form-select" onchange="this.form.submit()">
-                                    <option value="">📂 Toutes les catégories</option>
+                                    <option value=""> Toutes les catégories</option>
                                     @foreach($categories as $cat)
                                         <option value="{{ $cat->id }}" {{ $categorieId == $cat->id ? 'selected' : '' }}>
                                             {{ $cat->libelle }}
